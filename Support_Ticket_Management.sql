@@ -67,4 +67,8 @@ SELECT * FROM users WHERE Email = 'admin@gmail.com';
 
 delete from users where id=1
 
-select * from users
+select * from tickets
+
+SELECT * FROM ticket_comments;
+
+EXEC ACD_TicketComment_SelectByID @CommentID = 8;

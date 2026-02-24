@@ -20,13 +20,17 @@ namespace BackendExam.BAL
                 return objResponse;
             }
 
+            var userIdClaim = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            Console.WriteLine($"[AddComment] TicketID={ticketId}, UserIDClaim={userIdClaim}, CommentText={text}");
+
             CommentModel model = new CommentModel
             {
                 TicketID = ticketId,
-                UserID = Convert.ToInt32(user.FindFirst(ClaimTypes.NameIdentifier)?.Value),
+                UserID = Convert.ToInt32(userIdClaim),
                 CommentText = text
             };
 
+            Console.WriteLine($"[AddComment] Parsed UserID={model.UserID}");
             bool success = objDBCommentContext.Insert(model);
 
             objResponse.IsError = !success;

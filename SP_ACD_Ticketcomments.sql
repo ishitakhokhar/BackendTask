@@ -34,6 +34,27 @@ BEGIN
     );
 END
 
+CREATE OR ALTER PROCEDURE [dbo].[ACD_TicketComment_Delete]
+    @CommentID INT
+AS
+BEGIN
+    DELETE FROM ticket_comments
+    WHERE id = @CommentID;
+END
+
+CREATE OR ALTER PROCEDURE [dbo].[ACD_TicketComment_SelectByID]
+    @CommentID INT
+AS
+BEGIN
+    SELECT 
+        id AS CommentID,
+        ticket_id AS TicketID,
+        user_id AS UserID,
+        comment AS Comment,
+        created_at AS Created
+    FROM ticket_comments
+    WHERE id = @CommentID;
+END
 
 CREATE OR ALTER PROCEDURE [dbo].[ACD_TicketComment_Update]
     @CommentID INT,

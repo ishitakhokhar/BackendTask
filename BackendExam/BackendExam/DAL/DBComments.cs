@@ -19,11 +19,11 @@ namespace BackendExam.DAL
                     using (DbCommand cmd = conn.CreateCommand())
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.CommandText = "ACD_Comment_Insert";
+                        cmd.CommandText = "ACD_TicketComment_Insert";
 
                         cmd.Parameters.Add(new SqlParameter("@TicketID", model.TicketID));
                         cmd.Parameters.Add(new SqlParameter("@UserID", model.UserID));
-                        cmd.Parameters.Add(new SqlParameter("@CommentText", model.CommentText));
+                        cmd.Parameters.Add(new SqlParameter("@Comment", model.CommentText));
 
                         cmd.ExecuteNonQuery();
                     }
@@ -49,7 +49,7 @@ namespace BackendExam.DAL
                     using (SqlCommand cmd = conn.CreateCommand())
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.CommandText = "ACD_Comment_SelectByTicket";
+                        cmd.CommandText = "ACD_TicketComment_SelectByTicketID";
                         cmd.Parameters.Add(new SqlParameter("@TicketID", ticketId));
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -80,7 +80,7 @@ namespace BackendExam.DAL
                     using (SqlCommand cmd = conn.CreateCommand())
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.CommandText = "ACD_Comment_SelectByID";
+                        cmd.CommandText = "ACD_TicketComment_SelectByID";
                         cmd.Parameters.Add(new SqlParameter("@CommentID", commentId));
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -111,10 +111,10 @@ namespace BackendExam.DAL
                     using (DbCommand cmd = conn.CreateCommand())
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.CommandText = "ACD_Comment_Update";
+                        cmd.CommandText = "ACD_TicketComment_Update";
 
                         cmd.Parameters.Add(new SqlParameter("@CommentID", commentId));
-                        cmd.Parameters.Add(new SqlParameter("@CommentText", text));
+                        cmd.Parameters.Add(new SqlParameter("@Comment", text));
 
                         cmd.ExecuteNonQuery();
                     }
