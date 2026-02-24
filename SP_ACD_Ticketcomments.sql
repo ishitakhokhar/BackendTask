@@ -46,6 +46,24 @@ BEGIN
     WHERE [dbo].[ticket_comments].[id] = @CommentID;
 END
 
+    CREATE OR ALTER PROCEDURE ACD_TicketComment_SelectByID
+    @CommentID INT
+AS
+BEGIN
+    SELECT *
+    FROM ticket_comments
+    WHERE id = @CommentID;
+END
+
+
+    CREATE OR ALTER PROCEDURE ACD_TicketComment_Delete
+    @CommentID INT
+AS
+BEGIN
+    DELETE FROM ticket_comments
+    WHERE id = @CommentID;
+END
+
     EXEC ACD_TicketComment_Insert
     @TicketID = 1,
     @UserID = 2,
